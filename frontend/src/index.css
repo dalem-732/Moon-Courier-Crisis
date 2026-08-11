@@ -1,0 +1,427 @@
+@import "tailwindcss";
+
+:root {
+  --dust: #d8c89a;
+  --ash: #9a9080;
+  --base: #f0c040;
+  --ok: #58d68d;
+  --warn: #e0a020;
+  --danger: #e05050;
+  --panel: #141820;
+  --panel-2: #1c2430;
+  --line: #3a4555;
+  --text: #e8e0d0;
+  --muted: #8890a0;
+  --font-display: "Press Start 2P", monospace;
+  --font-body: "VT323", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  image-rendering: pixelated;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--text);
+  background-color: #0a0c10;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(#0a0c10, #12161e);
+  background-size: 100% 3px, 100% 100%;
+  background-attachment: fixed;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border-radius: 0 !important;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* Hard 16-bit panel look */
+.pixel-panel {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow:
+    inset -2px -2px 0 #0a0c10,
+    inset 2px 2px 0 #2a3344;
+  border-radius: 0;
+}
+
+.pixel-btn {
+  border: 2px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  box-shadow:
+    inset -1px -1px 0 #0a0c10,
+    inset 1px 1px 0 #3a4555;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  border-color: var(--base);
+  color: var(--base);
+}
+
+.pixel-btn-primary {
+  background: var(--base);
+  color: #1a1200;
+  border-color: #a08020;
+  box-shadow:
+    inset -1px -1px 0 #806010,
+    inset 1px 1px 0 #f8e080;
+}
+
+.pixel-btn-primary:hover:not(:disabled) {
+  color: #1a1200;
+  border-color: #f0c040;
+}
+
+/* —— Fullscreen / adaptive shell —— */
+.game-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  background: #0a0c10;
+}
+
+.game-shell:fullscreen,
+.game-shell:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  background: #0a0c10;
+}
+
+.shell-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.shell-top-actions--float {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 50;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 4px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  background: #0c1018;
+  border-color: var(--base);
+  color: var(--base);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.lang-toggle:hover:not(:disabled) {
+  border-color: var(--base);
+  color: var(--base);
+}
+
+.lang-toggle__opt {
+  padding: 4px 6px;
+  color: var(--base);
+  background: transparent;
+}
+
+.lang-toggle__opt.is-on {
+  color: #1a1200;
+  background: var(--base);
+  box-shadow:
+    inset -1px -1px 0 #806010,
+    inset 1px 1px 0 #f8e080;
+}
+
+.exit-fs-btn {
+  position: static;
+  padding: 6px 10px;
+  font-size: 14px;
+  background: #0c1018;
+  border-color: var(--base);
+  color: var(--base);
+  white-space: nowrap;
+}
+
+.edit-mode-btn.is-on {
+  background: var(--base);
+  color: #1a1200;
+  border-color: #a08020;
+}
+
+.edit-mode-btn.is-on:hover:not(:disabled) {
+  background: var(--base);
+  color: #1a1200;
+  border-color: #f0c040;
+}
+
+.exit-fs-btn:hover:not(:disabled) {
+  color: var(--base);
+  border-color: var(--base);
+  background: #0c1018;
+}
+
+.moon-map--edit {
+  outline: 1px dashed rgba(240, 192, 64, 0.45);
+  outline-offset: -2px;
+}
+
+.edit-mode-hint {
+  position: absolute;
+  left: 8px;
+  bottom: 40px;
+  z-index: 5;
+  padding: 4px 8px;
+  background: #0c1018;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.map-ctx-menu {
+  position: absolute;
+  z-index: 20;
+  min-width: 200px;
+  max-width: 260px;
+  padding: 8px;
+  background: #0c1018;
+  border: 2px solid var(--base);
+  box-shadow:
+    inset -1px -1px 0 #0a0c10,
+    inset 1px 1px 0 #3a4555;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.map-ctx-menu__title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 8px;
+  color: var(--base);
+  text-transform: uppercase;
+}
+
+.map-ctx-menu__row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.map-ctx-menu__row select {
+  background: #141820;
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 4px 6px;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+.map-ctx-menu__actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.map-ctx-menu__actions .pixel-btn {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.title-screen__top-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+}
+
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 8px;
+  border-left: 0;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/legacy */
+  outline: none;
+}
+
+.control-panel::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.control-panel:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--base);
+}
+
+.control-panel__hint {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+.control-panel button:focus-visible {
+  outline: 2px solid var(--base);
+  outline-offset: 1px;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(240px, 28vw, 340px);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.game-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.mission-banner {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  font-size: clamp(13px, 1.4vw, 16px);
+  line-height: 1.25;
+}
+
+.map-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  border-width: 2px;
+  padding: 0;
+}
+
+/* Tall / narrow screens: stack panel under map */
+@media (max-aspect-ratio: 4/5), (max-width: 900px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) minmax(200px, 38vh);
+  }
+}
+
+/* Ultra-wide: give map more room */
+@media (min-aspect-ratio: 21/9) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(280px, 22vw, 380px);
+  }
+}
+
+/* —— Title screen —— */
+.title-screen {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0a0c10;
+}
+
+.title-screen__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  opacity: 0.55;
+  filter: contrast(1.05) saturate(0.8);
+}
+
+.title-screen__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(ellipse at center, transparent 20%, #0a0c10 75%);
+  background-size: 100% 3px, 100% 100%;
+}
+
+.title-screen__card {
+  position: relative;
+  z-index: 1;
+  width: min(520px, calc(100% - 32px));
+  padding: clamp(20px, 4vw, 36px);
+  text-align: center;
+}
+
+.title-screen__eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(8px, 1.5vw, 10px);
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.title-screen__title {
+  margin: 16px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 3.2vw, 22px);
+  line-height: 1.45;
+  color: var(--base);
+}
+
+.title-screen__tagline {
+  margin: 0 0 24px;
+  font-size: clamp(16px, 2.4vw, 20px);
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.title-screen__play {
+  min-width: 200px;
+  padding: 12px 20px;
+  font-size: clamp(18px, 2.5vw, 22px);
+}
+
+.title-screen__hint {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
