@@ -150,10 +150,13 @@ export default function App() {
     if (!started || !shellRef.current) return
     let cancelled = false
     void (async () => {
-      try {
-        await requestFs(shellRef.current!)
-      } catch {
-        /* fullscreen may be blocked — play windowed */
+      const el = shellRef.current
+      if (el) {
+        try {
+          await requestFs(el)
+        } catch {
+          setIsFullscreen(false)
+        }
       }
       if (!cancelled) {
         setStarting(false)
@@ -177,16 +180,10 @@ export default function App() {
     play('ui')
     setBgm('off')
     setRoverEngine(false)
-    setBusy(true)
     try {
       await exitFs()
     } catch {
-      /* ignore */
-    }
-    try {
-      await newGame()
-    } catch {
-      /* still leave title even if reset failed */
+      setIsFullscreen(false)
     }
     lastEventIdRef.current = 0
     setEditMode(false)
@@ -206,7 +203,7 @@ export default function App() {
     try {
       await exitFs()
     } catch {
-      /* ignore */
+      setIsFullscreen(!!getFullscreenElement())
     }
   }
 
@@ -236,9 +233,9 @@ export default function App() {
         type="button"
         className="pixel-btn exit-fs-btn"
         onClick={() => void handleQuitToTitle()}
-        title="Exit game and reset progress"
+        title={t('exitGameTitle')}
       >
-        Exit game
+        {t('exitGame')}
       </button>
       <button
         type="button"
@@ -246,9 +243,9 @@ export default function App() {
         onClick={() => {
           setMutedUi(toggleMute())
         }}
-        title={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+        title={muted ? t('soundOnTitle') : t('soundOffTitle')}
       >
-        {muted ? 'MUTE' : 'SFX'}
+        {muted ? t('soundOff') : t('soundOn')}
       </button>
       <button
         type="button"
@@ -257,9 +254,9 @@ export default function App() {
           play('ui')
           setEditMode((v) => !v)
         }}
-        title="Ctrl+drag pin · Right-click empty map to create"
+        title={t('editHint')}
       >
-        {editMode ? 'EDIT' : 'Edit'}
+        {editMode ? t('editModeOn') : t('editMode')}
       </button>
       {isFullscreen ? (
         <button
@@ -269,9 +266,9 @@ export default function App() {
             play('ui')
             void handleExitFullscreen()
           }}
-          title="Exit fullscreen (Esc)"
+          title={t('exitFsTitle')}
         >
-          Exit FS
+          {t('exitFs')}
         </button>
       ) : (
         <button
@@ -281,9 +278,9 @@ export default function App() {
             play('ui')
             if (shellRef.current) void requestFs(shellRef.current)
           }}
-          title="Enter fullscreen"
+          title={t('enterFsTitle')}
         >
-          Fullscreen
+          {t('enterFs')}
         </button>
       )}
       <LanguageToggle />

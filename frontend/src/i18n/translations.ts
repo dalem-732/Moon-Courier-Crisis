@@ -77,6 +77,20 @@ export const translations = {
     pinTemplate: 'Template',
     cancel: 'Cancel',
     create: 'Create',
+    exitGame: 'Exit game',
+    exitGameTitle: 'Back to title screen (progress is kept)',
+    events: {
+      system: 'New shift started. Deliver rations before deadlines.',
+      delivery_started: '{rover} headed out with "{title}" (cost ~{cost}% battery, fail risk {risk}%).',
+      repair: '{rover} repaired and partially charged to {battery}%.',
+      recharge: '{rover} recharged to {battery}%.',
+      delivery_failed: '{rover} failed "{title}" in {zone}. Rating {from} -> {to}.',
+      delivery_ok: '{rover} delivered "{title}" (+{reward} credits). Battery now {battery}%.',
+      order_expired: 'Order "{title}" expired. Rating dropped to {rating}.',
+      game_over: 'Base rating collapsed. Mission failed.',
+      victory: 'Survived {days} days with {credits} credits!',
+      tick: 'Tick {tick} (day {day}).',
+    } as Record<string, string>,
     orderStatus: {
       open: 'open',
       in_transit: 'in transit',
@@ -87,7 +101,6 @@ export const translations = {
     roverStatus: {
       idle: 'idle',
       en_route: 'en route',
-      charging: 'charging',
       broken: 'broken',
     } as Record<string, string>,
     orderTitles: {
@@ -175,6 +188,20 @@ export const translations = {
     pinTemplate: 'Шаблон',
     cancel: 'Отмена',
     create: 'Создать',
+    exitGame: 'В меню',
+    exitGameTitle: 'На стартовый экран (прогресс сохраняется)',
+    events: {
+      system: 'Новая смена. Доставьте грузы до дедлайнов.',
+      delivery_started: '{rover} выехал с грузом "{title}" (расход ~{cost}% батареи, риск {risk}%).',
+      repair: '{rover} отремонтирован и заряжен до {battery}%.',
+      recharge: '{rover} заряжен до {battery}%.',
+      delivery_failed: '{rover} провалил доставку "{title}" ({zone}). Рейтинг {from} -> {to}.',
+      delivery_ok: '{rover} доставил "{title}" (+{reward} кр.). Батарея {battery}%.',
+      order_expired: 'Заказ "{title}" просрочен. Рейтинг упал до {rating}.',
+      game_over: 'Рейтинг базы обнулился. Миссия провалена.',
+      victory: 'Продержались {days} дней, {credits} кредитов!',
+      tick: 'Ход {tick} (день {day}).',
+    } as Record<string, string>,
     orderStatus: {
       open: 'открыт',
       in_transit: 'в пути',
@@ -185,7 +212,6 @@ export const translations = {
     roverStatus: {
       idle: 'свободен',
       en_route: 'в пути',
-      charging: 'зарядка',
       broken: 'сломан',
     } as Record<string, string>,
     orderTitles: {
@@ -201,5 +227,5 @@ export const translations = {
 
 export type TranslationKey = Exclude<
   keyof (typeof translations)['en'],
-  'orderStatus' | 'roverStatus' | 'orderTitles'
+  'orderStatus' | 'roverStatus' | 'orderTitles' | 'events'
 >

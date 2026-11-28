@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import type { GameEvent } from '../types'
 import { translations, type Lang, type TranslationKey } from './translations'
 
 type I18nContextValue = {
@@ -18,6 +19,7 @@ type I18nContextValue = {
   roverStatus: (status: string) => string
   zoneName: (zoneKey: string) => string
   difficulty: (zoneKey: string) => string
+  eventText: (event: GameEvent) => string
 }
 
 const I18nContext = createContext<I18nContextValue | null>(null)
@@ -39,9 +41,17 @@ function readStoredLang(): Lang {
     const v = localStorage.getItem('mcc-lang')
     if (v === 'en' || v === 'ru') return v
   } catch {
-    /* ignore */
+    return 'en'
   }
   return 'en'
+}
+
+function fill(template: string, vars: Record<string, string | number>): string {
+  let text = template
+  for (const [k, v] of Object.entries(vars)) {
+    text = text.replaceAll(`{${k}}`, String(v))
+  }
+  return text
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -52,7 +62,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem('mcc-lang', next)
     } catch {
-      /* ignore */
+      return
     }
   }, [])
 
@@ -62,29 +72,35 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<I18nContextValue>(() => {
     const dict = translations[lang]
+    const orderTitle = (title: string) => dict.orderTitles[title] ?? title
+    const zoneName = (zoneKey: string) => {
+      const k = ZONE_NAME_KEY[zoneKey]
+      return k ? String(dict[k]) : zoneKey
+    }
     return {
       lang,
       setLang,
       toggleLang,
       t: (key, vars) => {
-        let text = String(dict[key] ?? translations.en[key] ?? key)
-        if (vars) {
-          for (const [k, v] of Object.entries(vars)) {
-            text = text.replace(`{${k}}`, String(v))
-          }
-        }
-        return text
+        const text = String(dict[key] ?? translations.en[key] ?? key)
+        return vars ? fill(text, vars) : text
       },
-      orderTitle: (title) => dict.orderTitles[title] ?? title,
+      orderTitle,
       orderStatus: (status) => dict.orderStatus[status] ?? status,
       roverStatus: (status) => dict.roverStatus[status] ?? status,
-      zoneName: (zoneKey) => {
-        const k = ZONE_NAME_KEY[zoneKey]
-        return k ? String(dict[k]) : zoneKey
-      },
+      zoneName,
       difficulty: (zoneKey) => {
         const k = ZONE_DIFF_KEY[zoneKey]
         return k ? String(dict[k]) : ''
+      },
+      eventText: (event) => {
+        const template = dict.events[event.kind]
+        if (!template) return event.message
+        const params = { ...(event.params ?? {}) }
+        if (typeof params.title === 'string') params.title = orderTitle(params.title)
+        if (typeof params.zone === 'string') params.zone = zoneName(params.zone)
+        const text = fill(template, params)
+        return /\{\w+\}/.test(text) ? event.message : text
       },
     }
   }, [lang, setLang, toggleLang])
