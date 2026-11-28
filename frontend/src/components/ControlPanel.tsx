@@ -40,7 +40,7 @@ export function ControlPanel({
   onRecharge,
   onNewGame,
 }: Props) {
-  const { t, orderTitle, orderStatus, roverStatus, zoneName } = useI18n()
+  const { t, orderTitle, orderStatus, roverStatus, zoneName, eventText } = useI18n()
   const playing = state.status === 'playing'
   const selectedRover = state.rovers.find((r) => r.id === selectedRoverId)
   const selectedOrder = state.orders.find((o) => o.id === selectedOrderId)
@@ -67,10 +67,6 @@ export function ControlPanel({
       return
     }
     el.scrollTop += speedRef.current
-    const max = el.scrollHeight - el.clientHeight
-    if (el.scrollTop <= 0 || el.scrollTop >= max) {
-      // keep looping while cursor stays in edge zone
-    }
     rafRef.current = requestAnimationFrame(tickScroll)
   }, [])
 
@@ -326,7 +322,7 @@ export function ControlPanel({
         <ul className="m-0 list-none space-y-0.5 border-2 border-[var(--line)] bg-black p-1 text-[13px] text-[var(--muted)]">
           {state.events.map((ev) => (
             <li key={ev.id} className="border-b border-[var(--line)] pb-0.5">
-              <span className="text-[var(--ash)]">D{ev.day}/T{ev.tick}</span> {ev.message}
+              <span className="text-[var(--ash)]">D{ev.day}/T{ev.tick}</span> {eventText(ev)}
             </li>
           ))}
         </ul>

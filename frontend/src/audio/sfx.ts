@@ -19,18 +19,18 @@ export type SfxName =
 type Patch = (number | undefined)[]
 
 const PATCHES: Record<SfxName, Patch> = {
-  ui: [1, , 480, 0.01, 0.02, 0.04, , 1.6, , , , , , , , , 0.08],
-  select: [1, , 660, 0.01, 0.04, 0.08, 1, 1.8, , , 120, 0.05, , , , , 0.04],
-  send: [1.2, , 180, 0.02, 0.12, 0.28, 1, 1.4, -4, , , , , 0.3, , 0.1, 0.08],
-  tick: [1, , 220, , 0.02, 0.06, 1, 1.2, , , , , , , , , 0.15],
-  charge: [1.1, , 320, 0.02, 0.18, 0.25, 1, 0.6, , 4, , 0.08, , , , 0.1, 0.06],
-  ok: [1.2, , 520, 0.02, 0.12, 0.22, 1, 1.4, , , 200, 0.08, , , , , 0.04],
-  fail: [1.2, , 140, 0.04, 0.18, 0.35, 4, 1.6, -8, , , , , 0.4, , 0.15],
-  expire: [1.1, , 260, 0.03, 0.08, 0.2, 2, 2.2, -12, , , , , , , 0.1],
-  error: [1.1, , 90, 0.02, 0.06, 0.18, 4, 2, , , , , , 1],
-  start: [1.3, , 400, 0.02, 0.2, 0.35, 1, 1.2, , , 150, 0.1, , , , 0.08, 0.05],
-  win: [1.3, , 523, 0.05, 0.25, 0.4, 1, 1.1, , , 200, 0.12, , , , , 0.04],
-  lose: [1.2, , 180, 0.08, 0.35, 0.55, 2, 1.4, -10, , , , , 0.2, , 0.12],
+  ui: [1, undefined, 480, 0.01, 0.02, 0.04, undefined, 1.6, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, 0.08],
+  select: [1, undefined, 660, 0.01, 0.04, 0.08, 1, 1.8, undefined, undefined, 120, 0.05, undefined, undefined, undefined, undefined, 0.04],
+  send: [1.2, undefined, 180, 0.02, 0.12, 0.28, 1, 1.4, -4, undefined, undefined, undefined, undefined, 0.3, undefined, 0.1, 0.08],
+  tick: [1, undefined, 220, undefined, 0.02, 0.06, 1, 1.2, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, 0.15],
+  charge: [1.1, undefined, 320, 0.02, 0.18, 0.25, 1, 0.6, undefined, 4, undefined, 0.08, undefined, undefined, undefined, 0.1, 0.06],
+  ok: [1.2, undefined, 520, 0.02, 0.12, 0.22, 1, 1.4, undefined, undefined, 200, 0.08, undefined, undefined, undefined, undefined, 0.04],
+  fail: [1.2, undefined, 140, 0.04, 0.18, 0.35, 4, 1.6, -8, undefined, undefined, undefined, undefined, 0.4, undefined, 0.15],
+  expire: [1.1, undefined, 260, 0.03, 0.08, 0.2, 2, 2.2, -12, undefined, undefined, undefined, undefined, undefined, undefined, 0.1],
+  error: [1.1, undefined, 90, 0.02, 0.06, 0.18, 4, 2, undefined, undefined, undefined, undefined, undefined, 1],
+  start: [1.3, undefined, 400, 0.02, 0.2, 0.35, 1, 1.2, undefined, undefined, 150, 0.1, undefined, undefined, undefined, 0.08, 0.05],
+  win: [1.3, undefined, 523, 0.05, 0.25, 0.4, 1, 1.1, undefined, undefined, 200, 0.12, undefined, undefined, undefined, undefined, 0.04],
+  lose: [1.2, undefined, 180, 0.08, 0.35, 0.55, 2, 1.4, -10, undefined, undefined, undefined, undefined, 0.2, undefined, 0.12],
 }
 
 let muted = false

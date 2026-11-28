@@ -1,15 +1,19 @@
 .git
+.github
 .gitignore
 **/node_modules
 **/__pycache__
 **/.venv
+**/.pytest_cache
 **/dist
 **/*.db
 **/*.db-*
+**/.env
+**/.env.*
 **/.DS_Store
 **/.idea
 **/.vscode
 **/agent-transcripts
 **/.cursor
+backend/tests
 README.md
-Тестовое задание_ Moon Courier Crisis.md

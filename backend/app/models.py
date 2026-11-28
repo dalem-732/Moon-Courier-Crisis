@@ -1,87 +1,39 @@
 from __future__ import annotations
 
-from typing import Optional
+from typing import Literal, Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
+from .db import MAP_MAX_X, MAP_MAX_Y, MAP_MIN_X, MAP_MIN_Y
 
-class RoverOut(BaseModel):
-    id: int
-    name: str
-    battery: float
-    capacity: float
-    status: str
-    x: float
-    y: float
-    at_base: bool
+ZoneKey = Literal["crater_flats", "ridge", "dark_side"]
 
 
-class OrderOut(BaseModel):
-    id: int
-    title: str
-    weight: float
-    reward: int
-    urgency: int
-    deadline_tick: int
-    risk: float
-    zone: str
-    x: float
-    y: float
-    status: str
+class StrictIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
 
 
-class DeliveryOut(BaseModel):
-    id: int
-    order_id: int
-    rover_id: int
-    status: str
-    ticks_remaining: int
-    battery_cost: float
-    fail_chance: float
-    started_tick: int
+class StartDeliveryIn(StrictIn):
+    order_id: int = Field(gt=0)
+    rover_id: int = Field(gt=0)
 
 
-class EventOut(BaseModel):
-    id: int
-    tick: int
-    day: int
-    kind: str
-    message: str
+class MoveOrderIn(StrictIn):
+    x: float = Field(ge=MAP_MIN_X, le=MAP_MAX_X, allow_inf_nan=False)
+    y: float = Field(ge=MAP_MIN_Y, le=MAP_MAX_Y, allow_inf_nan=False)
 
 
-class GameStateOut(BaseModel):
-    day: int
-    tick: int
-    credits: int
-    rating: int
-    status: str
-    max_days: int
-    ticks_per_day: int
-    rovers: list[RoverOut]
-    orders: list[OrderOut]
-    deliveries: list[DeliveryOut]
-    events: list[EventOut]
-    zones: dict
+class CreateOrderIn(StrictIn):
+    title: str = Field(min_length=1, max_length=40, pattern=r"^[^\x00-\x1f\x7f]+$")
+    weight: float = Field(gt=0, le=200, allow_inf_nan=False)
+    reward: int = Field(gt=0, le=1000)
+    urgency: int = Field(ge=1, le=40)
+    zone: ZoneKey
+    x: float = Field(ge=MAP_MIN_X, le=MAP_MAX_X, allow_inf_nan=False)
+    y: float = Field(ge=MAP_MIN_Y, le=MAP_MAX_Y, allow_inf_nan=False)
 
-
-class StartDeliveryIn(BaseModel):
-    order_id: int
-    rover_id: int
-
-
-class MoveOrderIn(BaseModel):
-    x: float
-    y: float
-
-
-class CreateOrderIn(BaseModel):
-    title: str
-    weight: float
-    reward: int
-    urgency: int
-    zone: str
-    x: float
-    y: float
+    def clean_title(self) -> str:
+        return self.title.strip()
 
 
 class MessageOut(BaseModel):
@@ -90,5 +42,5 @@ class MessageOut(BaseModel):
     detail: Optional[str] = None
 
 
-class ErrorOut(BaseModel):
-    detail: str
+class SessionOut(BaseModel):
+    session_id: str
