@@ -73,6 +73,7 @@ cd frontend && npm run lint && npm run build
 | `SESSION_RATE_LIMIT_PER_MINUTE` | `10` | Лимит создания сессий в минуту на IP |
 | `ENABLE_DOCS` | `true` вне production | Принудительно включить или выключить документацию API |
 | `PORT` | `8000` | Порт Uvicorn в Docker |
+| `VITE_API_BASE_URL` | пусто (в `build:android` - `https://moon-api.dalemdev.xyz`) | Базовый адрес API для frontend, задаётся при сборке |
 
 Лимиты хранятся в памяти процесса и рассчитаны на один инстанс.
 
@@ -103,6 +104,25 @@ docker run --rm -p 8000:8000 moon-courier
 ```
 
 Откройте `http://127.0.0.1:8000`.
+
+## Android (Capacitor)
+
+Android-приложение - Capacitor-обёртка над тем же React/Vite frontend. Проект лежит в `frontend/android`, конфиг - `frontend/capacitor.config.json` (appId `xyz.dalemdev.mooncourier`, appName "Moon Courier Crisis", webDir `dist`).
+
+- Web-сборка (`npm run build`) ходит в API по относительным путям, как и раньше.
+- Мобильная сборка (`npm run build:android`, режим Vite `android`) ходит в `https://moon-api.dalemdev.xyz`. Другой адрес можно задать через `VITE_API_BASE_URL`.
+- Backend должен разрешать origin WebView: `CORS_ORIGINS=https://localhost,http://localhost,capacitor://localhost` (плюс домен API).
+- Приложение работает в альбомной ориентации, в полноэкранном режиме и не даёт экрану гаснуть во время игры.
+
+Нужны Node.js 22+, JDK 21 и Android SDK (platform 37, build-tools). Сборка debug APK:
+
+```bash
+cd frontend
+npm ci
+npm run android:apk
+```
+
+APK: `frontend/android/app/build/outputs/apk/debug/app-debug.apk`. Для Android Studio: `npm run cap:sync && npx cap open android`.
 
 ## Что сделано
 
