@@ -1,0 +1,9 @@
+{
+  "appId": "xyz.dalemdev.mooncourier",
+  "appName": "Moon Courier Crisis",
+  "webDir": "dist",
+  "backgroundColor": "#0a0c10",
+  "android": {
+    "backgroundColor": "#0a0c10"
+  }
+}

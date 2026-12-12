@@ -126,7 +126,7 @@ export const translations = {
     exitFsTitle: 'Выйти из полноэкранного режима (Esc)',
     enterFsTitle: 'Войти в полноэкранный режим',
     soundOn: 'ЗВУК',
-    soundOff: 'ТИШО',
+    soundOff: 'БЕЗ ЗВУКА',
     soundOnTitle: 'Включить звуки',
     soundOffTitle: 'Выключить звуки',
     cannotReachApi: 'Нет связи с API',

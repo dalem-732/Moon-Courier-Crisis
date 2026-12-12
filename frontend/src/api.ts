@@ -1,6 +1,7 @@
 import type { ActionResult, CreateOrderPayload, Estimate, GameState } from './types'
 
 const SESSION_KEY = 'mcc-session'
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
 
 let sessionPromise: Promise<string> | null = null
 
@@ -45,7 +46,7 @@ async function parseError(res: Response): Promise<ApiError> {
 }
 
 async function createSession(): Promise<string> {
-  const res = await fetch('/api/session', { method: 'POST' })
+  const res = await fetch(`${API_BASE}/api/session`, { method: 'POST' })
   if (!res.ok) throw await parseError(res)
   const body = (await res.json()) as { session_id: string }
   storeSession(body.session_id)
@@ -72,7 +73,7 @@ async function request<T>(path: string, init: RequestInit = {}, retried = false)
   const headers = new Headers(init.headers)
   headers.set('X-Session-Id', sessionId)
   if (init.body) headers.set('Content-Type', 'application/json')
-  const res = await fetch(path, { ...init, headers })
+  const res = await fetch(`${API_BASE}${path}`, { ...init, headers })
   if (res.status === 401 && !retried) {
     if (readStoredSession() === sessionId) await ensureSession(true)
     return request<T>(path, init, true)
