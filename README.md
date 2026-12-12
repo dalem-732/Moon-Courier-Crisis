@@ -112,7 +112,7 @@ Android-приложение - Capacitor-обёртка над тем же React
 - Web-сборка (`npm run build`) ходит в API по относительным путям, как и раньше.
 - Мобильная сборка (`npm run build:android`, режим Vite `android`) ходит в `https://moon-api.dalemdev.xyz`. Другой адрес можно задать через `VITE_API_BASE_URL`.
 - Backend должен разрешать origin WebView: `CORS_ORIGINS=https://localhost,http://localhost,capacitor://localhost` (плюс домен API).
-- Приложение работает в альбомной ориентации, в полноэкранном режиме и не даёт экрану гаснуть во время игры.
+- Ориентация экрана не зафиксирована (портрет и альбом), приложение работает в полноэкранном режиме и не даёт экрану гаснуть во время игры.
 
 Нужны Node.js 22+, JDK 21 и Android SDK (platform 37, build-tools). Сборка debug APK:
 
